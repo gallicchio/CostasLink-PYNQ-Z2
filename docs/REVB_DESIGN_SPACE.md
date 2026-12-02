@@ -335,6 +335,10 @@ Three ways to bridge 30 m between the prover's dishes and its optics:
 | P2: the radios in the lab, **RF over coax**, a mast-head LNA and PA at each dish | a small amplifier unit per dish | a Brain-1, three radio pods, the field I/O | 2 x 120 ns of coax, no electronics; a second small RF board to design |
 | P3: the radios and the decision on the roof, **logic pulses over coax** down to the BME and up from the detectors | a Brain-1, three radio pods, the field pod on the TXR4 port | cables only (the SN74ACT04 bank drives 50 ohm over 30 m) | 2 x 120 ns of coax, **no transceiver**, no second FPGA; the SFP only for telemetry |
 
+**Measured since (2026-11-21, [`TRANSCEIVER_LATENCY.md`](TRANSCEIVER_LATENCY.md)):** a transceiver crossing is
+62-64 ns on the Brain-1's GTP and 16-21 ns on an UltraScale+ GTH, and a round trip has two of them, not four.  P1's
+row above becomes about 425 ns with Brain-1s and about 340 ns with K26-class transceivers; P2 is still the fastest.
+
 **P2 for the prover** (Jason, 23:00: a small amplifier board on the roof rather than eight coax runs).  With two
 dishes per link (TX and RX cross-polarized, as S1 wants) the mast-head unit needs no switch and no control line: the
 TX coax feeds the PA into the TX dish, the RX dish feeds the LNA into the RX coax, each amplifier powered through a

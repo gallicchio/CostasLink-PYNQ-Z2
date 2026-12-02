@@ -112,6 +112,7 @@ The full list, each with its measurement: [`bringup/REVB.md`](bringup/REVB.md).
 | [`docs/`](docs/) | the schematic as [PDF](docs/images/CostasLink-PYNQ-Z2_schematic.pdf), the studies, the figures |
 | [`PLAN.md`](PLAN.md), [`BRINGUP.md`](BRINGUP.md) | the design and its reasons; the bring-up procedure |
 | [`docs/DESIGN_STATUS.md`](docs/DESIGN_STATUS.md) | the design phase's own summary, step by step |
+| [`docs/TRANSCEIVER_LATENCY.md`](docs/TRANSCEIVER_LATENCY.md) | FPGA transceiver latency measured on two Brain-1s and a ZCU102: fibre to the roof, an SFP radio head, E-band radios |
 | [`design_review/`](design_review/README.md) | six reviews before the order, and [what was done about them](DESIGN_REVIEW_RESPONSE.md) |
 | [`photos/`](photos/README.md) | the boards and the bench |
 
