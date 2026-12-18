@@ -100,6 +100,29 @@ more comparators and a linear transmitter ([`bringup/REVB.md`](bringup/REVB.md),
 
 The full list, each with its measurement: [`bringup/REVB.md`](bringup/REVB.md).
 
+## Time transfer, predicted
+
+Two rev A boards also make a two-way time-transfer link. B's oscillator locks to A's carrier, and each station
+times the other's signals. **None of this has been run on rev A**: the bring-up left that step for later
+([`BRINGUP.md`](BRINGUP.md) stage 4, step 8). The numbers are predictions. They come from the time-transfer study
+for rev A's successor ([CostasLink-FMC `docs/TIME_TRANSFER.md`](https://github.com/gallicchio/CostasLink-FMC/blob/main/docs/TIME_TRANSFER.md#12-rev-a-costaslink-pynq-z2-at-these-tasks)),
+built on what rev A measured.
+
+| job | predicted for rev A | what limits it | what rev A measured that it rests on |
+|---|---|---|---|
+| **frequency**: B's clock on A's | locked to A's carrier: no drift, no slip while the link holds. B's REF OUT carries it at 25 MHz | the carrier loop's lock | REF OUT: 25 MHz, 1.63 V p-p into 50 ohm, 2.35 ns edges |
+| **time by carrier phase**: B transponds, its REF OUT into its REF IN | **a few ps** across a room (est.) | reflections, when the two directions use different antennas: 2.3 ps median with horns, 0.6 with dishes (simulated). The phase repeats every half carrier period, 96 ps at 5.2 GHz: a continuous record tracks through it | REF IN locked to a 25 MHz generator |
+| **time by marks**: a step sent each way, time-stamped in each FPGA | **20 to 50 ps** (est.) | the comparators' delay moves with the received level: holding each direction's level to 0.2 dB still leaves 30 ps | the delay moves 1 ns for each halving of the level, and falling edges are 3.4 ns later than rising; one event's timing is 0.26 to 0.34 ns rms over the dishes |
+| **one antenna each, the directions in turn** | reflections cancel (simulated) | how the transmitter is muted between slots | the T/R switch: 30 ns, 25 dB. The modulator's disable pushes the reference 7 to 16 ppb, and gaps of 10 ms or more come back at a random 180°: keep the slots short |
+| **time tags at both stations** (detectors on the inputs) | 0.36 ns rms a hit on the 1.25 ns sampler. About 12 ps with a carry-chain TDC (est.; proposed, not built) | the sampler | all of 5000 events within 1.25 ns of the sampler |
+| **the path's length** | changes under 1 ps (0.3 mm) seen in a second (est.) | over hours, the boards' temperature: 1 to 3 ps/°C a board (est.) | |
+
+- **The first test needs no new gateware.** An LBE-1421 GPSDO gives both stations 25 MHz, and B transponds. An RFSoC
+  4x2 reads A's reference, B's REF OUT and A's REF OUT. B's offset is the one-way phase less half the round trip
+  ([the plan](https://github.com/gallicchio/CostasLink-FMC/blob/main/docs/TIME_TRANSFER.md#13-a-measurement-to-set-up)).
+- **Rev A's successor** is predicted at 5 to 15 ps with marks. It has faster comparators, 320 MHz arms, and an ADC
+  that reads the level.
+
 ## What is here
 
 | path | what |
