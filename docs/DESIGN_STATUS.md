@@ -129,7 +129,7 @@ arithmetic chooses is written once, in `sim/budget.py`; the schematic, the board
 the last step, `tools/doc_check.py`, checks the numbers the hand-written documents quote against what the
 build computed (CLAUDE_PCB.md section 2). The release and the cost ask JLCPCB over the network and run
 by hand after it: `python3 mfg/make_release.py --refresh`, then `python3 mfg/cost_estimate.py`. The
-rules the board is held to are the repository's `CLAUDE_PCB.md`.
+rules the board is held to are [ai-pcb-design](https://github.com/gallicchio/ai-pcb-design)'s, which replaced `CLAUDE_PCB.md`.
 
 Regulatory: a bare-chip radio with a custom antenna is uncertified; FCC §15.23 lets a hobbyist
 build up to five for personal use, and the 5.725-5.875 GHz ISM band allows up to +30 dBm with
